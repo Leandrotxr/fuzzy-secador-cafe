@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node-RED (o flows.json exportado fica em nodered/, isto ignora a pasta local do usuário)
+.node-red/
+node_modules/
+
+# Arduino / PlatformIO
+.pio/
+build/
+
+# Sistema e editores
+.DS_Store
+.vscode/
+.idea/
+
+# LaTeX (se o relatório for compilado localmente)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
