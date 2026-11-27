@@ -53,12 +53,21 @@ fuzzy-secador-cafe/
 ## Como executar
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r python/requirements.txt
 cd python
-pip install -r requirements.txt
-python controlador_mqtt.py      # (a implementar)
+
+python planta.py                 # calibração + ensaio em malha aberta
+python fuzzy.py                  # verificação das regras + exemplo passo a passo
+python graficos_pertinencia.py   # figuras das funções de pertinência
+python simulacao.py              # ensaios offline nos 3 SPs e perturbação -> dados/*.csv
+python analise.py                # métricas (tr, ts, Mp, ess) e gráficos -> relatorio/figuras/
+
+python controlador_mqtt.py --prefixo c213/grupoX            # tempo real, Ts = 1 s
+python controlador_mqtt.py --ts 0.2 --gravar ../dados/ensaio.csv   # acelerado e gravando
 ```
 
-Depois importe `nodered/flows.json` no Node-RED e abra o dashboard.
+Depois importe `nodered/flows.json` no Node-RED e abra o dashboard _(a fazer)_.
 
 ## Tópicos MQTT
 

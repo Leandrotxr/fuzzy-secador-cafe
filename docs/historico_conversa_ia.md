@@ -30,6 +30,19 @@ O enunciado permite o uso de IA desde que declarado no relatório. Este arquivo 
 - Escreveu o texto da seção 4.1 em [`../relatorio/secoes/01_aplicacao.md`](../relatorio/secoes/01_aplicacao.md).
 - Criou este repositório: README, `.gitignore`, pastas `docs/`, `relatorio/`, `python/`, `esp32/`, `nodered/` e `dados/`.
 
+### 3. Pedido: seguir com o restante a partir da Prioridade 2
+
+**Pedido do aluno (resumo):** com a estrutura pronta, seguir com as próximas etapas do guia.
+
+**O que a IA fez:**
+
+- Fez o commit inicial do repositório (fechando a Prioridade 2).
+- Prioridade 3: escreveu `python/planta.py` (classe `Planta`, tabela de verificação da calibração, τ ≈ 9,5 s, K = 0,3 °C/%) e gerou o gráfico da planta em malha aberta.
+- Prioridade 4: escreveu `python/fuzzy.py` só com numpy (trimf, trapmf, fuzzificação, 25 regras min/max, centroide, saturação), com verificação de cobertura e um exemplo passo a passo; e `python/graficos_pertinencia.py` para as figuras.
+- Prioridade 5: escreveu `python/controlador_mqtt.py` (laço com período fixo, lock entre a thread MQTT e o laço, recálculo de e[k−1] na troca de SP, validação do SP recebido, gravação em CSV) e testou no broker HiveMQ: troca de SP e perturbação chegaram e a telemetria foi recebida.
+- Prioridade 7: escreveu `python/simulacao.py` (ensaios offline nos 3 SPs e perturbação, em `dados/`) e `python/analise.py` (tr, ts, Mp, ess e gráficos). Resultado: sem sobressinal, ts de 8 a 22 s, ess de ±0,82 °C em SP1/SP3 e 0 em SP2.
+- Escreveu os rascunhos das seções 2–8, 10 e 11 do relatório em `relatorio/secoes/`.
+
 ## Pontos que o grupo ainda precisa verificar
 
 - Linhas da tabela de regras da aula 11 (o texto extraído do PDF veio embaralhado; só a linha ZE é certamente igual).
