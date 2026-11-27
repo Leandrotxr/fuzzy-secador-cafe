@@ -43,6 +43,22 @@ O enunciado permite o uso de IA desde que declarado no relatório. Este arquivo 
 - Prioridade 7: escreveu `python/simulacao.py` (ensaios offline nos 3 SPs e perturbação, em `dados/`) e `python/analise.py` (tr, ts, Mp, ess e gráficos). Resultado: sem sobressinal, ts de 8 a 22 s, ess de ±0,82 °C em SP1/SP3 e 0 em SP2.
 - Escreveu os rascunhos das seções 2–8, 10 e 11 do relatório em `relatorio/secoes/`.
 
+### 4. Pedido: dashboard no Node-RED
+
+**Pedido do aluno (resumo):** seguir para a Prioridade 6, o dashboard.
+
+**O que a IA fez:**
+
+- Escolheu o Dashboard 2.0 (`@flowfuse/node-red-dashboard`), porque o `node-red-dashboard` clássico foi descontinuado.
+- Gerou `nodered/flows.json` com:
+  - medidores de PV, erro e potência;
+  - textos de SP ativo, Δe e passo;
+  - gráficos de PV × SP, erro e potência;
+  - três campos de SP editáveis com botões "Aplicar";
+  - botões "Abrir porta" e "Limpar gráficos".
+- Testou o fluxo no Node-RED 5 com o controlador rodando, simulando um navegador conectado ao dashboard. A telemetria chegou aos widgets, e a troca de SP e a perturbação chegaram ao controlador.
+- Escreveu a seção 9 do relatório em `relatorio/secoes/09_dashboard.md`.
+
 ## Pontos que o grupo ainda precisa verificar
 
 - Linhas da tabela de regras da aula 11 (o texto extraído do PDF veio embaralhado; só a linha ZE é certamente igual).

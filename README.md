@@ -67,7 +67,19 @@ python controlador_mqtt.py --prefixo c213/grupoX            # tempo real, Ts = 1
 python controlador_mqtt.py --ts 0.2 --gravar ../dados/ensaio.csv   # acelerado e gravando
 ```
 
-Depois importe `nodered/flows.json` no Node-RED e abra o dashboard _(a fazer)_.
+### Dashboard (Node-RED + Dashboard 2.0)
+
+```bash
+npm install -g --unsafe-perm node-red          # uma vez
+cd ~/.node-red && npm install @flowfuse/node-red-dashboard   # uma vez (ou Menu → Manage palette)
+node-red
+```
+
+1. Abra `http://localhost:1880`, vá em Menu → Import, selecione `nodered/flows.json` e clique em Deploy.
+2. Rode o controlador (`python controlador_mqtt.py --ts 0.5`) em outro terminal.
+3. Abra o dashboard em `http://localhost:1880/dashboard/secador`.
+
+> Antes de importar, troque `grupoX` pelo número do grupo no `flows.json` (buscar e substituir) e use o mesmo valor no `--prefixo` do controlador.
 
 ## Tópicos MQTT
 
