@@ -75,9 +75,16 @@ cd ~/.node-red && npm install @flowfuse/node-red-dashboard   # uma vez (ou Menu 
 node-red
 ```
 
-1. Abra `http://localhost:1880`, vá em Menu → Import, selecione `nodered/flows.json` e clique em Deploy.
-2. Rode o controlador (`python controlador_mqtt.py --ts 0.5`) em outro terminal.
-3. Abra o dashboard em `http://localhost:1880/dashboard/secador`.
+Depois disso, tudo sobe com um comando, na raiz do repositório:
+
+```bash
+./iniciar.sh                     # Ts = 0,5 s, prefixo c213/grupoX
+./iniciar.sh 1 c213/grupo7       # tempo real e prefixo do grupo
+```
+
+O script abre o Node-RED já com `nodered/flows.json` carregado (sem Import nem Deploy), abre o dashboard em `http://localhost:1880/dashboard/secador` e roda o controlador. Ctrl+C encerra tudo. Alterações feitas no editor e implantadas com Deploy são gravadas direto em `nodered/flows.json`.
+
+Sem o script: `node-red nodered/flows.json` em um terminal e `python controlador_mqtt.py --ts 0.5` em outro.
 
 > Antes de importar, troque `grupoX` pelo número do grupo no `flows.json` (buscar e substituir) e use o mesmo valor no `--prefixo` do controlador.
 

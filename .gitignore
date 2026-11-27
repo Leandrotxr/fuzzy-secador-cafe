@@ -24,3 +24,8 @@ build/
 *.out
 *.toc
 *.synctex.gz
+
+# Arquivos que o Node-RED cria ao lado do flows.json quando roda pelo iniciar.sh
+nodered/flows_cred.json
+nodered/.flows.json.backup
+nodered/node-red.log
