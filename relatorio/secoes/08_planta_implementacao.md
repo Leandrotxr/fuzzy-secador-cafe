@@ -117,3 +117,5 @@ Table: Comparação entre o ESP32 (rodado no PC) e o Python \label{tab:teste-esp
 | Perturbação de −3 °C em SP2 | 0,004 °C em PV |
 
 A pequena diferença na grade vem de o ESP32 calcular em `float` (precisão simples) e o Python em `double`. Nos ensaios, a diferença é só o arredondamento da telemetria, que vai com 2 casas decimais. O teste também confere que SP fora da faixa e payload inválido são ignorados e que, sem broker, o controle segue a 1 passo por segundo enquanto o sketch tenta reconectar a cada 5 s.
+
+O sketch também foi rodado no Wokwi com o `diagram.json` do repositório e a biblioteca PubSubClient: ele compila, conecta na rede `Wokwi-GUEST` e no HiveMQ, e a telemetria dos primeiros passos de SP1 (u = 90,74; 50,00; 64,63; 59,30 e 62,25 %) é a mesma do Python.
