@@ -84,6 +84,16 @@ O enunciado permite o uso de IA desde que declarado no relatório. Este arquivo 
 - Escreveu as instruções usadas pelo Claude Code: critérios das métricas, números esperados, argumentos das 25 regras (a troca da regra 18 por B foi testada em simulação e fez a temperatura oscilar em SP3) e especificação do sketch do ESP32.
 - Na revisão, rodou de novo `simulacao.py`, `analise.py`, o `Controlador` do `controlador_mqtt.py` e o teste do ESP32, conferiu a tabela de regras com o `fuzzy.py` e corrigiu o texto de ajuda do `flows.json` e esta declaração.
 
+## Conversa de 03/12/2026 (Claude no claude.ai, Luiz)
+
+**Pedido do aluno (resumo):** antes da gravação do vídeo, testar o ESP32 no Wokwi, corrigir o campo de set point do dashboard e completar a seção 9 do relatório.
+
+**O que a IA fez:**
+
+- Rodou o `secador_fuzzy.ino` no Wokwi com o `diagram.json` e a PubSubClient: compilou, conectou no Wi-Fi e no HiveMQ, e a telemetria dos primeiros passos bateu com o Python.
+- Corrigiu o campo de set point do `flows.json`: com a faixa 20–55 no próprio campo, um valor digitado errado ("36,5" vira 365) era cortado para 55 °C e enviado ao controlador. Os campos passaram a aceitar 0–100, e a função "Guardar SP editado" recusa o que estiver fora de 20–55 °C e devolve ao campo o valor que vale.
+- Testou o dashboard num navegador com o controlador e um broker local, tirou os prints da tela e do fluxo e reescreveu a seção 9 (prints no lugar dos marcadores e prefixo `c213/secador-cafe`).
+
 ## Pontos que o grupo ainda precisa verificar
 
 - Linhas da tabela de regras da aula 11 (o texto extraído do PDF veio embaralhado; só a linha ZE é certamente igual).
