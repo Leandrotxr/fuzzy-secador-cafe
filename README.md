@@ -9,7 +9,7 @@ Projeto e implementação de um controlador fuzzy PD (entradas: erro e variaçã
 | --- | --- | --- |
 | Leandro Teixeira | _a preencher_ | _a definir_ |
 | Luiz Augusto Moreira Barbosa | 1987 | Métricas e análise dos resultados; diagrama de blocos; versão do controlador para o ESP32 e teste comparando com o Python; montagem do relatório em PDF |
-| _a preencher_ | _a preencher_ | _a definir_ |
+| Pedro Paulo de Paiva Junqueira | 1998 | Processamento dos resultados e teste de comprovação da não utilização da biblioteca SKFuzzy; organização da documentação e apresentação |
 
 ## Links
 
