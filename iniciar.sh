@@ -5,14 +5,14 @@
 # Ctrl+C encerra os dois.
 #
 # Uso: ./iniciar.sh [ts] [prefixo]
-#   ./iniciar.sh                    -> Ts = 0.5 s, prefixo c213/grupoX
+#   ./iniciar.sh                    -> Ts = 0.5 s, prefixo c213/secador-cafe
 #   ./iniciar.sh 1 c213/grupo7      -> tempo real, prefixo do grupo 7
 
 set -e
 cd "$(dirname "$0")"
 
 TS="${1:-0.5}"
-PREFIXO="${2:-c213/grupoX}"
+PREFIXO="${2:-c213/secador-cafe}"
 
 if lsof -iTCP:1880 -sTCP:LISTEN >/dev/null 2>&1; then
     echo "Já existe algo na porta 1880 (outro Node-RED aberto?). Feche-o e rode de novo."

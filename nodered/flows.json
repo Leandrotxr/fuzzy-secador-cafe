@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "Secador de Café – Fuzzy PD",
     "disabled": false,
-    "info": "Dashboard do Trabalho Final C213.\n\nTroque `grupoX` pelo número do grupo em todos os nós MQTT (e no `--prefixo` do controlador_mqtt.py).\n\nDashboard: http://localhost:1880/dashboard/secador"
+    "info": "Dashboard do Trabalho Final C213.\n\nPrefixo dos tópicos: `c213/secador-cafe` (o mesmo do `--prefixo` do controlador_mqtt.py e do ESP32).\n\nDashboard: http://localhost:1880/dashboard/secador"
   },
   {
     "id": "broker",
@@ -183,7 +183,7 @@
     "id": "mqtt_tel",
     "type": "mqtt in",
     "name": "telemetria",
-    "topic": "c213/grupoX/telemetria",
+    "topic": "c213/secador-cafe/telemetria",
     "qos": "0",
     "datatype": "json",
     "broker": "broker",
@@ -940,7 +940,7 @@
     "id": "mqtt_sp",
     "type": "mqtt out",
     "name": "setpoint",
-    "topic": "c213/grupoX/setpoint",
+    "topic": "c213/secador-cafe/setpoint",
     "qos": "0",
     "retain": "false",
     "respTopic": "",
@@ -997,7 +997,7 @@
     "id": "mqtt_pert",
     "type": "mqtt out",
     "name": "perturbacao",
-    "topic": "c213/grupoX/perturbacao",
+    "topic": "c213/secador-cafe/perturbacao",
     "qos": "0",
     "retain": "false",
     "respTopic": "",

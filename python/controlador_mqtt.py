@@ -5,7 +5,7 @@ A malha fecha inteira aqui dentro (planta simulada + fuzzy). O dashboard só
 recebe a telemetria e publica set point e perturbação pelo broker, então o
 controle continua funcionando mesmo se o Node-RED cair.
 
-Tópicos (prefixo configurável, padrão c213/grupoX):
+Tópicos (prefixo configurável, padrão c213/secador-cafe):
     <prefixo>/telemetria   publica  JSON {k, pv, sp, e, de, u} a cada passo
     <prefixo>/setpoint     assina   número do SP ativo (ex.: 45)
     <prefixo>/perturbacao  assina   degrau de temperatura (ex.: -3 = porta aberta)
@@ -25,7 +25,7 @@ import time
 import paho.mqtt.client as mqtt
 
 from planta import Planta
-from fuzzy import controlar
+from fuzzy import fuzzificar, inferir, defuzzificar, UNIVERSO_U
 
 
 class Controlador:
@@ -52,24 +52,37 @@ class Controlador:
         with self.lock:
             self.planta.perturbar(delta)
 
-    # --- etapas do laço (mesmos nomes pedidos para o ESP32) -------------
+    # --- etapas do laço (uma função por etapa, como no ESP32) -----------
     def ler_sensor(self):
-        return self.planta.t              # sensor simulado = estado da planta
+        """Leitura: na simulação o 'sensor' é o próprio estado da planta."""
+        return self.planta.t
 
-    def calcular(self, pv):
-        e = pv - self.sp                  # erro
-        de = e - self.e_anterior          # variação do erro
-        # fuzzificação + inferência + defuzzificação (centroide) + saturação
-        u = controlar(e, de, u_anterior=self.u)
-        return e, de, u
+    def controlar(self, e, de):
+        """Fuzzificação -> inferência -> defuzzificação (centroide).
+        Se nenhuma regra disparar, o centroide mantém a saída anterior.
+        A saída é saturada em 0–100 %."""
+        mu_e, mu_de = fuzzificar(e, de)
+        agregado, _ = inferir(mu_e, mu_de)
+        u = defuzzificar(agregado, u_anterior=self.u)
+        return min(max(u, UNIVERSO_U[0]), UNIVERSO_U[1])
 
     def atuar(self, u):
-        self.planta.passo(u)              # na planta real: PWM no relé de estado sólido
+        """Atuação: um passo da planta. Na planta real seria o PWM no relé SSR."""
+        self.planta.passo(u)
+
+    @staticmethod
+    def publicar(cliente, topico, amostra):
+        """Publicação da telemetria em JSON {k, pv, sp, e, de, u}."""
+        cliente.publish(topico, json.dumps(amostra))
 
     def passo(self):
+        """Um período de amostragem: lê, controla e atua. Devolve a amostra,
+        que o laço principal publica com publicar() fora do lock."""
         with self.lock:
             pv = self.ler_sensor()
-            e, de, u = self.calcular(pv)
+            e = pv - self.sp                  # erro
+            de = e - self.e_anterior          # variação do erro
+            u = self.controlar(e, de)
             self.atuar(u)
             amostra = {"k": self.k, "pv": round(pv, 2), "sp": self.sp,
                        "e": round(e, 2), "de": round(de, 3), "u": round(u, 2)}
@@ -81,7 +94,8 @@ def main():
     p = argparse.ArgumentParser(description="Controlador fuzzy do secador de café via MQTT")
     p.add_argument("--broker", default="broker.hivemq.com")
     p.add_argument("--porta", type=int, default=1883)
-    p.add_argument("--prefixo", default="c213/grupoX", help="troque X pelo número do grupo")
+    p.add_argument("--prefixo", default="c213/secador-cafe",
+                   help="prefixo dos tópicos MQTT (o mesmo do flows.json)")
     p.add_argument("--sp", type=float, default=35.0, help="set point inicial (°C)")
     p.add_argument("--ts", type=float, default=1.0,
                    help="período real entre passos em segundos (a planta sempre usa Ts = 1 s)")
@@ -131,7 +145,7 @@ def main():
         proximo = time.monotonic()
         while args.passos == 0 or ctrl.k < args.passos:
             amostra = ctrl.passo()
-            cliente.publish(topico_tel, json.dumps(amostra))     # publicação
+            ctrl.publicar(cliente, topico_tel, amostra)         # publicação
             if escritor:
                 escritor.writerow(amostra)
             print(f"k={amostra['k']:4d}  PV={amostra['pv']:6.2f} °C  SP={amostra['sp']:5.1f}  "
