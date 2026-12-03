@@ -13,6 +13,11 @@ node_modules/
 .pio/
 build/
 
+# Teste do ESP32 no PC (esp32/teste): executável e arquivos gerados
+esp32/teste/saida/
+esp32/teste/teste_sketch
+esp32/teste/teste_sketch.exe
+
 # Sistema e editores
 .DS_Store
 .vscode/
@@ -24,6 +29,7 @@ build/
 *.out
 *.toc
 *.synctex.gz
+relatorio/relatorio.tex
 
 # Arquivos que o Node-RED cria ao lado do flows.json quando roda pelo iniciar.sh
 nodered/flows_cred.json
