@@ -8,7 +8,7 @@ Projeto e implementação de um controlador fuzzy PD (entradas: erro e variaçã
 | Nome | Matrícula | Responsabilidade principal |
 | --- | --- | --- |
 | Leandro Teixeira | _a preencher_ | _a definir_ |
-| _a preencher_ | _a preencher_ | _a definir_ |
+| Luiz Augusto Moreira Barbosa | 1987 | Métricas e análise dos resultados; diagrama de blocos; versão do controlador para o ESP32 e teste comparando com o Python; montagem do relatório em PDF |
 | _a preencher_ | _a preencher_ | _a definir_ |
 
 ## Links
@@ -45,7 +45,7 @@ fuzzy-secador-cafe/
 │   └── relatorio.pdf         # versão final (a gerar)
 ├── python/                   # planta, fuzzy, controlador MQTT e análise
 │   └── requirements.txt
-├── esp32/secador_fuzzy/      # versão embarcada (.ino) e diagram.json do Wokwi (opcional)
+├── esp32/                    # versão em C++ para o Wokwi e teste no PC (ver esp32/README.md)
 ├── nodered/                  # flows.json exportado do dashboard
 └── dados/                    # ensaios gravados em CSV (sp1.csv, sp2.csv, sp3.csv)
 ```
@@ -63,7 +63,7 @@ python graficos_pertinencia.py   # figuras das funções de pertinência
 python simulacao.py              # ensaios offline nos 3 SPs e perturbação -> dados/*.csv
 python analise.py                # métricas (tr, ts, Mp, ess) e gráficos -> relatorio/figuras/
 
-python controlador_mqtt.py --prefixo c213/grupoX            # tempo real, Ts = 1 s
+python controlador_mqtt.py                                   # tempo real, Ts = 1 s, prefixo c213/secador-cafe
 python controlador_mqtt.py --ts 0.2 --gravar ../dados/ensaio.csv   # acelerado e gravando
 ```
 
@@ -78,7 +78,7 @@ node-red
 Depois disso, tudo sobe com um comando, na raiz do repositório:
 
 ```bash
-./iniciar.sh                     # Ts = 0,5 s, prefixo c213/grupoX
+./iniciar.sh                     # Ts = 0,5 s, prefixo c213/secador-cafe
 ./iniciar.sh 1 c213/grupo7       # tempo real e prefixo do grupo
 ```
 
@@ -86,7 +86,7 @@ O script abre o Node-RED já com `nodered/flows.json` carregado (sem Import nem 
 
 Sem o script: `node-red nodered/flows.json` em um terminal e `python controlador_mqtt.py --ts 0.5` em outro.
 
-> Antes de importar, troque `grupoX` pelo número do grupo no `flows.json` (buscar e substituir) e use o mesmo valor no `--prefixo` do controlador.
+> O `flows.json`, o `controlador_mqtt.py` e o ESP32 usam o mesmo prefixo, `c213/secador-cafe`. Se for trocar, troque nos três.
 
 ## Tópicos MQTT
 
@@ -94,9 +94,9 @@ Broker: `broker.hivemq.com:1883`
 
 | Tópico | Publicado por | Conteúdo |
 | --- | --- | --- |
-| `c213/grupoX/telemetria` | controlador | JSON `{k, pv, sp, e, de, u}` a cada passo |
-| `c213/grupoX/setpoint` | dashboard | valor do set point ativo |
-| `c213/grupoX/perturbacao` | dashboard | degrau de temperatura (ex.: `-3`) |
+| `c213/secador-cafe/telemetria` | controlador | JSON `{k, pv, sp, e, de, u}` a cada passo |
+| `c213/secador-cafe/setpoint` | dashboard | valor do set point ativo |
+| `c213/secador-cafe/perturbacao` | dashboard | degrau de temperatura (ex.: `-3`) |
 
 ## Uso de IA
 

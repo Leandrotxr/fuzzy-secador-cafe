@@ -1,6 +1,6 @@
 # Registro do uso de IA
 
-O enunciado permite o uso de IA desde que declarado no relatório. Este arquivo registra a conversa com o **Claude (Anthropic)** usada no planejamento do trabalho. Todo o conteúdo foi revisado pelo grupo, e os três integrantes devem saber explicar cada decisão.
+O enunciado permite o uso de IA desde que declarado no relatório. Este arquivo registra as conversas com o **Claude (Anthropic)** usadas no trabalho, com o pedido feito e o que a IA fez em cada uma.
 
 ## Conversa de 27/11/2026
 
@@ -58,6 +58,31 @@ O enunciado permite o uso de IA desde que declarado no relatório. Este arquivo 
   - botões "Abrir porta" e "Limpar gráficos".
 - Testou o fluxo no Node-RED 5 com o controlador rodando, simulando um navegador conectado ao dashboard. A telemetria chegou aos widgets, e a troca de SP e a perturbação chegaram ao controlador.
 - Escreveu a seção 9 do relatório em `relatorio/secoes/09_dashboard.md`.
+
+## Conversa de 02 e 03/12/2026 (Claude Code)
+
+**Pedido do aluno (resumo):** fechar a parte que faltava do trabalho, sem mexer na parte do dashboard (seção 9, prints e lógica do fluxo), nos integrantes do README e no teste do ESP32 no Wokwi. O aluno passou os critérios das métricas, os números esperados, os argumentos de cada regra e o conteúdo de cada seção nova do relatório. Essas instruções foram escritas numa conversa com o Claude no claude.ai (seção abaixo).
+
+**O que a IA fez:**
+
+- `analise.py`: trocou o critério do ts para 2 % do tamanho do degrau (ts = 10, 15 e 26 s), acrescentou a coluna "pico − SP" e simulou a malha aberta com a mesma perturbação (recuperação em 7 s na malha fechada contra 38 s na aberta).
+- `controlador_mqtt.py`: separou as etapas em `ler_sensor`, `controlar`, `atuar` e `publicar` e trocou o prefixo dos tópicos para `c213/secador-cafe` (também no `flows.json`, no `iniciar.sh` e no README).
+- Escreveu `diagrama_blocos.py`, que gera o diagrama de blocos da malha.
+- Montou a tabela de justificativa das 25 regras, conferindo cada saída com a tabela do `fuzzy.py`.
+- Escreveu o sketch do ESP32 (`esp32/secador_fuzzy/`) e um teste que compila o sketch no PC com bibliotecas falsas e compara com o Python: diferença máxima de 0,00045 % na grade (e, Δe) e de 0,005 °C de PV nos ensaios.
+- Reescreveu as seções 2, 4, 8 e 10 do relatório, escreveu a capa e as seções 11 a 14, e o script `relatorio/gerar_pdf.sh`.
+- Com autorização do aluno, instalou paho-mqtt, Pandoc e MiKTeX. Validou o `controlador_mqtt.py` ligado ao broker (diferença máxima de PV de 0,005 °C em relação aos ensaios offline), gerou o `relatorio.pdf` e corrigiu o leiaute (largura de colunas, tabelas que pulavam de página, fonte do diagrama).
+- Escreveu, a pedido do aluno, o texto da responsabilidade dele na tabela de integrantes do README.
+
+## Conversa de 02 e 03/12/2026 (Claude no claude.ai, Luiz)
+
+**Pedido do aluno (resumo):** levantar o que o trabalho final exige e o que faltava, dividir as tarefas e preparar as instruções para o Claude Code; depois, revisar o resultado antes do commit.
+
+**O que a IA fez:**
+
+- Comparou o enunciado com o que já estava pronto no repositório e listou o que faltava.
+- Escreveu as instruções usadas pelo Claude Code: critérios das métricas, números esperados, argumentos das 25 regras (a troca da regra 18 por B foi testada em simulação e fez a temperatura oscilar em SP3) e especificação do sketch do ESP32.
+- Na revisão, rodou de novo `simulacao.py`, `analise.py`, o `Controlador` do `controlador_mqtt.py` e o teste do ESP32, conferiu a tabela de regras com o `fuzzy.py` e corrigiu o texto de ajuda do `flows.json` e esta declaração.
 
 ## Pontos que o grupo ainda precisa verificar
 

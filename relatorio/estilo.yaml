@@ -1,0 +1,26 @@
+# Estilo do relatório (usado pelo gerar_pdf.sh com pandoc --metadata-file)
+lang: pt-BR
+papersize: a4
+geometry: margin=2.5cm
+fontsize: 11pt
+mainfont: Times New Roman      # tem Δ, μ, τ, −, ≈ e setas; a fonte padrão do LaTeX não tem
+monofont: Consolas
+monofontoptions: Scale=0.9
+mathfont: texgyretermes-math.otf   # fonte matemática no estilo Times, igual ao texto
+linestretch: 1.15
+header-includes:
+  - \usepackage{graphicx}        # as figuras são LaTeX puro, então o pandoc não carrega sozinho
+  - \usepackage{float}           # [H]: figura fica onde foi escrita
+  - \floatplacement{figure}{H}
+  - \usepackage{etoolbox}
+  # Antes de cada tabela, exige espaço para a legenda e algumas linhas; senão a
+  # legenda fica sozinha no fim da página. É o \needspace sem o \penalty-100 do
+  # pacote: com \raggedbottom esse -100 virava o melhor ponto de quebra e jogava
+  # toda tabela para a página seguinte, deixando meia página em branco.
+  - \newdimen\espacorestante
+  - \newcommand{\precisade}[1]{\par\espacorestante=\pagegoal\advance\espacorestante by -\pagetotal\ifdim\espacorestante<#1\relax\ifdim\espacorestante>0pt\vfil\fi\penalty-10000\fi}
+  - \BeforeBeginEnvironment{longtable}{\precisade{8\baselineskip}}
+  - \usepackage{caption}
+  - \captionsetup{labelsep=endash, font=small}   # "Tabela 3 – ..." e "Figura 2 – ..."
+  - \pagestyle{empty}            # sem cabeçalho e sem rodapé
+  - \AtBeginDocument{\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabela}}
