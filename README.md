@@ -9,7 +9,7 @@ Projeto e implementação de um controlador fuzzy PD (entradas: erro e variaçã
 | --- | --- | --- |
 | Leandro Teixeira | _a preencher_ | _a definir_ |
 | Luiz Augusto Moreira Barbosa | 1987 | Métricas e análise dos resultados; diagrama de blocos; versão do controlador para o ESP32 e teste comparando com o Python; montagem do relatório em PDF |
-| _a preencher_ | _a preencher_ | _a definir_ |
+| Pedro Paulo de Paiva Junqueira | 1998 | Processamento dos resultados e teste de comprovação da não utilização da biblioteca SKFuzzy; organização da documentação e apresentação |
 
 ## Links
 
@@ -37,6 +37,7 @@ fuzzy-secador-cafe/
 │   ├── guia_do_trabalho.md   # guia passo a passo (também em PDF)
 │   ├── guia_do_trabalho.pdf
 │   ├── historico_conversa_ia.md  # registro do uso de IA (exigido pelo enunciado)
+│   ├── secador fuzzy.pdf # slides
 │   └── figuras/arquitetura.png
 ├── relatorio/
 │   ├── secoes/               # texto de cada seção do relatório, escrito durante o trabalho
