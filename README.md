@@ -37,6 +37,7 @@ fuzzy-secador-cafe/
 │   ├── guia_do_trabalho.md   # guia passo a passo (também em PDF)
 │   ├── guia_do_trabalho.pdf
 │   ├── historico_conversa_ia.md  # registro do uso de IA (exigido pelo enunciado)
+│   ├── secador fuzzy.pdf # slides
 │   └── figuras/arquitetura.png
 ├── relatorio/
 │   ├── secoes/               # texto de cada seção do relatório, escrito durante o trabalho
