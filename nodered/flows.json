@@ -687,8 +687,8 @@
     "height": "1",
     "topic": "sp1",
     "topicType": "str",
-    "min": 20,
-    "max": 55,
+    "min": 0,
+    "max": 100,
     "step": 0.5,
     "tooltip": "",
     "delay": 300,
@@ -761,8 +761,8 @@
     "height": "1",
     "topic": "sp2",
     "topicType": "str",
-    "min": 20,
-    "max": 55,
+    "min": 0,
+    "max": 100,
     "step": 0.5,
     "tooltip": "",
     "delay": 300,
@@ -835,8 +835,8 @@
     "height": "1",
     "topic": "sp3",
     "topicType": "str",
-    "min": 20,
-    "max": 55,
+    "min": 0,
+    "max": 100,
     "step": 0.5,
     "tooltip": "",
     "delay": 300,
@@ -902,8 +902,8 @@
     "id": "fn_guarda",
     "type": "function",
     "name": "Guardar SP editado",
-    "func": "// msg.topic = 'sp1' | 'sp2' | 'sp3', vindo do campo numérico.\n// Só guarda: o SP vai para o controlador quando o botão Aplicar for clicado.\nconst v = Number(msg.payload);\nif (Number.isFinite(v) && v >= 20 && v <= 55) flow.set(msg.topic, v);\nreturn null;",
-    "outputs": 1,
+    "func": "// msg.topic = 'sp1' | 'sp2' | 'sp3', vindo do campo numérico.\n// Só guarda: o SP vai para o controlador quando o botão Aplicar for clicado.\n// O campo aceita 0–100 para não \"corrigir\" sozinho um valor digitado errado\n// (ex.: 36,5 com vírgula vira 365); a faixa física de 20–55 °C é conferida aqui.\n// Nos dois casos o valor que vale volta para o campo, para a tela mostrar o SP real.\nconst v = Number(msg.payload);\nif (Number.isFinite(v) && v >= 20 && v <= 55) {\n    flow.set(msg.topic, v);\n    node.status({ fill: 'green', shape: 'dot', text: `${msg.topic} = ${v} °C` });\n} else {\n    node.status({ fill: 'red', shape: 'ring', text: `${msg.topic}: ${msg.payload} recusado (20–55 °C)` });\n}\nconst volta = { payload: flow.get(msg.topic) };\n// saída 1 -> campo SP1, 2 -> SP2, 3 -> SP3\nreturn ['sp1', 'sp2', 'sp3'].map(t => (t === msg.topic ? volta : null));\n",
+    "outputs": 3,
     "timeout": 0,
     "noerr": 0,
     "initialize": "",
@@ -912,7 +912,15 @@
     "x": 880,
     "y": 720,
     "wires": [
-      []
+      [
+        "num_sp1"
+      ],
+      [
+        "num_sp2"
+      ],
+      [
+        "num_sp3"
+      ]
     ],
     "z": "tab_secador"
   },
