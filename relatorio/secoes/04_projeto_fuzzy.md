@@ -2,8 +2,8 @@
 
 O controlador é um fuzzy PD do tipo Mamdani, com duas entradas e uma saída:
 
-- **Erro:** e[k] = PV[k] − SP, em °C. Segue a convenção das aulas 10 e 11: erro negativo quer dizer que a temperatura está abaixo do set point e é preciso aquecer.
-- **Variação do erro:** Δe[k] = e[k] − e[k−1], em °C por passo. Com SP constante, Δe = PV[k] − PV[k−1], então Δe negativo quer dizer que a temperatura está caindo.
+- **Erro:** $e[k] = PV[k] - SP$, em °C. Segue a convenção das aulas 10 e 11: erro negativo quer dizer que a temperatura está abaixo do set point e é preciso aquecer.
+- **Variação do erro:** $\Delta e[k] = e[k] - e[k-1]$, em °C por passo. Com SP constante, $\Delta e = PV[k] - PV[k-1]$, então Δe negativo quer dizer que a temperatura está caindo.
 - **Saída:** potência absoluta da resistência, u, de 0 a 100 %.
 
 Os universos foram calculados a partir da planta. Para o erro, o pior caso é PVmín − SPmáx = 20 − 45 = −25 °C, e PVmáx − SPmín = 55 − 35 = 20 °C; o universo foi arredondado para ±25 °C, simétrico, como na aula 11. Para Δe, o máximo que a planta muda em um passo é b·100 = 3 °C, então o universo é ±3 °C/passo.
@@ -16,7 +16,7 @@ Cada variável tem 5 termos: muito negativo (MN), pouco negativo (PN), zero (ZE)
 
 Os termos centrais do erro são estreitos de propósito. Um universo de ±25 °C com termos distribuídos por igual deixaria o ZE com 10 °C de largura, e o controlador não distinguiria 38 °C de 40 °C. Por isso, fora de ±4 °C o erro já é MN ou MP, e o ZE vai só de −1 a +1 °C, que é a tolerância desejada.
 
-**Tabela 2 – Parâmetros das funções de pertinência**
+Table: Parâmetros das funções de pertinência \label{tab:parametros}
 
 | Variável | Termo | Tipo | Pontos |
 | --- | --- | --- | --- |
@@ -36,17 +36,49 @@ Os termos centrais do erro são estreitos de propósito. Um universo de ±25 °C
 | Potência (%) | A | triângulo | 50, 70, 90 |
 | Potência (%) | MA | trapézio | 75, 90, 100, 100 |
 
-Figuras: `figuras/pertinencia_erro.png` (com detalhe em `pertinencia_erro_zoom.png`), `figuras/pertinencia_delta_erro.png` e `figuras/pertinencia_potencia.png`, geradas por `python/graficos_pertinencia.py`.
+As Figuras \ref{fig:pert-erro} a \ref{fig:pert-u} mostram as funções da Tabela \ref{tab:parametros}, geradas por `python/graficos_pertinencia.py`. A Figura \ref{fig:pert-erro-zoom} amplia a região de −6 a +6 °C, onde ficam os termos centrais do erro.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/pertinencia_erro.png}
+\caption{Funções de pertinência do erro.}
+\label{fig:pert-erro}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/pertinencia_erro_zoom.png}
+\caption{Detalhe dos termos centrais do erro.}
+\label{fig:pert-erro-zoom}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/pertinencia_delta_erro.png}
+\caption{Funções de pertinência da variação do erro.}
+\label{fig:pert-de}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/pertinencia_potencia.png}
+\caption{Funções de pertinência da potência.}
+\label{fig:pert-u}
+\end{minipage}
+\end{figure}
 
 O script `fuzzy.py` verifica a cobertura: em qualquer ponto dos universos de e e Δe pelo menos um termo tem pertinência maior que zero, então sempre alguma regra dispara.
 
 # 6. Base de Regras (Seção 4.6)
 
-Linhas = Δe, colunas = erro.
+A Tabela \ref{tab:regras} mostra a base de regras. As linhas são os termos de Δe e as colunas, os termos do erro.
 
-**Tabela 3 – Base de regras (25 regras)**
+Table: Base de regras (25 regras) \label{tab:regras}
 
-| Δe \ erro | MN | PN | ZE | PP | MP |
+| Δe \\ erro | MN | PN | ZE | PP | MP |
 | --- | --- | --- | --- | --- | --- |
 | MN (caindo rápido) | MA | MA | A | M | M |
 | PN (caindo devagar) | MA | A | M | M | B |
@@ -65,6 +97,38 @@ O centro da tabela (e = ZE, Δe = ZE) dá M, cujo centroide é 50 %. Esse é o m
 
 A primeira versão da tabela, com MA e MB vizinhos do centro, fazia a temperatura oscilar em torno do SP. Trocar esses termos por A e B e alargar o ZE de Δe para ±1 °C/passo deixou a resposta estável.
 
+Muitas regras saem em M porque, no equilíbrio, os três SPs pedem de 33 a 67 % de potência, que é a região do termo M. Já |Δe| só passa de 2 °C/passo em situações extremas: o máximo que a planta muda em um passo é 3 °C/passo, e uma queda brusca da temperatura só acontece com a porta aberta. Por isso as linhas MN e MP de Δe tratam casos raros, em que a temperatura já está mudando rápido sozinha. A Tabela \ref{tab:justificativa} explica cada regra.
+
+Table: Justificativa de cada regra \label{tab:justificativa}
+
+| Nº | Erro | Δe | Saída | Justificativa |
+| ---- | ----- | ----- | ------ | ------------------------------------------------------------- |
+| 1 | MN | MN | MA | Muito abaixo e caindo rápido: é o pior caso. |
+| 2 | PN | MN | MA | Abaixo e caindo rápido; no próximo passo o erro será grande. |
+| 3 | ZE | MN | A | No SP, mas caindo rápido (porta aberta); sobe a potência antes de o erro aparecer. |
+| 4 | PP | MN | M | Acima, mas caindo rápido; a queda já corrige, e M segura para a temperatura não passar para baixo do SP. |
+| 5 | MP | MN | M | Muito acima e caindo mais de 2 °C/passo; chega ao SP em poucos passos, e M freia a queda (ação derivativa). |
+| 6 | MN | PN | MA | Muito abaixo e caindo. |
+| 7 | PN | PN | A | Pouco abaixo e caindo devagar; ação forte, mas sem MA porque o erro é pequeno. |
+| 8 | ZE | PN | M | No SP com queda lenta; mantém o equilíbrio, e se a queda continuar o erro vira PN e a regra 7 assume. |
+| 9 | PP | PN | M | Pouco acima e já descendo; deixa descer sem cortar o aquecimento. |
+| 10 | MP | PN | B | Muito acima e descendo devagar; reduz para acelerar a descida, sem MB porque já desce. |
+| 11 | MN | ZE | MA | Muito abaixo e parado. |
+| 12 | PN | ZE | A | Pouco abaixo e parado. |
+| 13 | ZE | ZE | M | No SP e estável; M (centroide de 50 %) é a potência de equilíbrio, por isso a planta foi calibrada para 50 % em 40 °C. |
+| 14 | PP | ZE | B | Pouco acima e parado. |
+| 15 | MP | ZE | MB | Muito acima e parado; corta o aquecimento. |
+| 16 | MN | PP | A | Muito abaixo, mas já subindo; A em vez de MA porque a subida já acontece. |
+| 17 | PN | PP | M | Pouco abaixo e subindo; mais potência faria a temperatura passar do SP. |
+| 18 | ZE | PP | M | No SP com subida lenta; testada com B, a temperatura ficou oscilando cerca de 0,2 °C em SP3. |
+| 19 | PP | PP | B | Pouco acima e subindo. |
+| 20 | MP | PP | MB | Muito acima e subindo; corta o aquecimento. |
+| 21 | MN | MP | M | Muito abaixo, mas subindo mais de 2 °C/passo; freia antes do SP. É a regra que mais segura o sobressinal. |
+| 22 | PN | MP | M | Pouco abaixo e subindo rápido; chega ao SP no próximo passo. |
+| 23 | ZE | MP | B | No SP e subindo rápido; passaria do SP. |
+| 24 | PP | MP | MB | Acima e subindo rápido. |
+| 25 | MP | MP | MB | Muito acima e subindo rápido. |
+
 # 7. Inferência e Defuzzificação (Seção 4.7)
 
 O fuzzy foi escrito do zero, só com numpy (`python/fuzzy.py`), sem skfuzzy:
@@ -73,9 +137,9 @@ O fuzzy foi escrito do zero, só com numpy (`python/fuzzy.py`), sem skfuzzy:
 2. **Ativação (E lógico):** força de cada regra = min(μe, μΔe).
 3. **Implicação (min):** a curva do termo de saída é cortada na altura da força.
 4. **Agregação (max):** as 25 curvas cortadas são juntadas pelo máximo ponto a ponto.
-5. **Centroide:** com u discretizado de 0 a 100 % em passos de 0,1 %,
+5. **Centroide:** com u discretizado de 0 a 100 % em passos de 0,1 % (1001 pontos),
 
-   u* = Σ μ(u)·u / Σ μ(u)
+   $$u^* = \frac{\sum_i \mu(u_i)\, u_i}{\sum_i \mu(u_i)}$$
 
    Se nenhuma regra disparar (área zero), a saída anterior é mantida.
 6. **Saturação:** u* é limitado a 0–100 %.
@@ -85,6 +149,10 @@ O fuzzy foi escrito do zero, só com numpy (`python/fuzzy.py`), sem skfuzzy:
 - μ(e): PN = 0,3; ZE = 0,4
 - μ(Δe): ZE = 0,8; PP = 0,2
 
+A Tabela \ref{tab:exemplo} mostra as regras que disparam nesse ponto.
+
+Table: Regras ativas no exemplo resolvido \label{tab:exemplo}
+
 | Regra | Força = min | Saída |
 | --- | --- | --- |
 | SE e é PN E Δe é ZE | min(0,3; 0,8) = 0,3 | A |
@@ -93,5 +161,3 @@ O fuzzy foi escrito do zero, só com numpy (`python/fuzzy.py`), sem skfuzzy:
 | SE e é ZE E Δe é PP | min(0,4; 0,2) = 0,2 | M |
 
 A curva agregada é M cortada em 0,4 junto com A cortada em 0,3. O centroide dá **u* = 58,62 %**: um pouco acima dos 50 % de equilíbrio, porque a temperatura ainda está abaixo do SP, mas sem exagero, porque ela já está subindo.
-
-**Validação com o exemplo da aula 11** _(pendente)_: aplicar as funções de pertinência exatas do slide em SP = 20 °C, PV = 18,3 °C, PV anterior = 19,7 °C e conferir se o código dá 90,53 %. As funções `fuzzificar` e `inferir` aceitam termos e regras como parâmetro justamente para esse teste.
