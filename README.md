@@ -7,15 +7,15 @@ Projeto e implementação de um controlador fuzzy PD (entradas: erro e variaçã
 
 | Nome | Matrícula | Responsabilidade principal |
 | --- | --- | --- |
-| Leandro Teixeira | _a preencher_ | _a definir_ |
+| Leandro Teixeira | 2118 | Estrutura do repositório; modelagem e calibração da planta térmica; controlador fuzzy PD Mamdani sem skfuzzy e gráficos de pertinência; controlador em tempo real com MQTT; ensaios nos 3 set points e de perturbação; dashboard em Node-RED e script `iniciar.sh` |
 | Luiz Augusto Moreira Barbosa | 1987 | Métricas e análise dos resultados; diagrama de blocos; versão do controlador para o ESP32 e teste comparando com o Python; montagem do relatório em PDF |
 | Pedro Paulo de Paiva Junqueira | 1998 | Processamento dos resultados e teste de comprovação da não utilização da biblioteca SKFuzzy; organização da documentação e apresentação |
 
 ## Links
 
 - Vídeo da apresentação (YouTube, não listado): _a preencher_
-- Relatório técnico: [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf) _(a gerar)_
-- Guia de execução do trabalho: [`docs/guia_do_trabalho.md`](docs/guia_do_trabalho.md)
+- Relatório técnico: [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf)
+- Slides da apresentação: [`docs/secador fuzzy.pdf`](<docs/secador fuzzy.pdf>)
 
 ## Resumo do projeto
 
@@ -34,16 +34,11 @@ Projeto e implementação de um controlador fuzzy PD (entradas: erro e variaçã
 fuzzy-secador-cafe/
 ├── README.md                 # este arquivo
 ├── docs/
-│   ├── guia_do_trabalho.md   # guia passo a passo (também em PDF)
-│   ├── guia_do_trabalho.pdf
-│   ├── historico_conversa_ia.md  # registro do uso de IA (exigido pelo enunciado)
-│   ├── secador fuzzy.pdf # slides
+│   ├── secador fuzzy.pdf     # slides da apresentação
 │   └── figuras/arquitetura.png
 ├── relatorio/
-│   ├── secoes/               # texto de cada seção do relatório, escrito durante o trabalho
-│   │   └── 01_aplicacao.md
-│   ├── figuras/
-│   └── relatorio.pdf         # versão final (a gerar)
+│   ├── figuras/              # figuras geradas pelos scripts Python
+│   └── relatorio.pdf         # relatório técnico final
 ├── python/                   # planta, fuzzy, controlador MQTT e análise
 │   └── requirements.txt
 ├── esp32/                    # versão em C++ para o Wokwi e teste no PC (ver esp32/README.md)
@@ -101,4 +96,4 @@ Broker: `broker.hivemq.com:1883`
 
 ## Uso de IA
 
-Conforme as regras do trabalho, o uso de IA está declarado em [`docs/historico_conversa_ia.md`](docs/historico_conversa_ia.md) e será resumido no relatório.
+Conforme as regras do trabalho, o uso de IA está declarado no relatório técnico ([`relatorio/relatorio.pdf`](relatorio/relatorio.pdf)).
